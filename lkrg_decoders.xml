@@ -1,0 +1,18 @@
+<decoder name="lkrg">
+  <parent>kernel</parent>
+  <prematch type="pcre2">LKRG: (?:ALERT|ALIVE|STATE|DYING|FAULT|FATAL|ISSUE|WATCH|DEBUG|FLOOD): </prematch>
+  <regex type="pcre2">LKRG: ([A-Z]+): (?:(DETECT|BLOCK|ALLOW): )?(?:([A-Za-z]+): )?</regex>
+  <order>lkrg.severity, lkrg.action, lkrg.subsystem</order>
+</decoder>
+
+<decoder name="lkrg">
+  <parent>kernel</parent>
+  <regex type="pcre2">(?:for|Killing) pid (\d+), name (\S+)</regex>
+  <order>lkrg.pid, lkrg.process</order>
+</decoder>
+
+<decoder name="lkrg">
+  <parent>kernel</parent>
+  <regex type="pcre2">Changing '(\w+)' from (.+?) to (.+?)\s*$</regex>
+  <order>lkrg.parameter, lkrg.old_value, lkrg.new_value</order>
+</decoder>

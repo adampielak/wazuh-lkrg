@@ -1,88 +1,132 @@
- <group name="lkrg,kernel,security,">
-    <!-- LKRG - loading logs from kernel -->
-<!--
-    <rule id="130070" level="0">
-      <program_name>kernel</program_name>
-      <match>LKRG:</match>
-      <description>LKRG: Kernel message detected on $(hostname)</description>
-    </rule>
--->
-    <!-- FATAL errors - highest severity -->
-    <rule id="130071" level="12">
-      <program_name>kernel</program_name>
-        <match>LKRG: FATAL:</match>
-        <description>LKRG: FATAL - Critical error, kernel protection is NOT working on $(hostname)</description>
-        <group>lkrg,fatal,security</group>
-    </rule>
+<group name="lkrg,kernel,">
 
-    <!-- FAULT - very high severity -->
-    <rule id="130072" level="10">
-      <program_name>kernel</program_name>
-        <match>LKRG: FAULT:</match>
-        <description>LKRG: FAULT - Major functional error detected in LKRG on $(hostname)</description>
-        <group>lkrg,fault,security</group>
-    </rule>
+  <rule id="130070" level="0">
+    <if_sid>5100</if_sid>
+    <match type="pcre2">LKRG: (?:ALERT|ALIVE|STATE|DYING|FAULT|FATAL|ISSUE|WATCH|DEBUG|FLOOD): </match>
+    <description>LKRG: Kernel runtime guard message</description>
+  </rule>
 
-    <!-- DYING - critical, usually module unloads or init failures -->
-    <rule id="130073" level="10">
-      <program_name>kernel</program_name>
-        <match>LKRG: DYING:</match>
-        <description>LKRG: DYING - LKRG is shutting down, unloading, or failed to initialize on $(hostname)</description>
-        <group>lkrg,dying,security</group>
-    </rule>
+  <rule id="130071" level="12">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: FATAL: </match>
+    <description>LKRG: Fatal error, kernel runtime protection is not active</description>
+    <group>lkrg_fatal,</group>
+  </rule>
 
-    <!-- ALERT - detection/blocking events, medium-high severity -->
-    <rule id="130074" level="9">
-      <program_name>kernel</program_name>
-        <match>LKRG: ALERT:</match>
-        <description>LKRG: ALERT - Security alert or protection event in kernel detected on $(hostname)</description>
-        <group>lkrg,alert,security</group>
-    </rule>
+  <rule id="130072" level="10">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: FAULT: </match>
+    <description>LKRG: Internal fault in the kernel runtime guard</description>
+    <group>lkrg_fault,</group>
+  </rule>
 
-    <!-- ISSUE - system lacks protections, hook failures, etc -->
-    <rule id="130075" level="7">
-      <program_name>kernel</program_name>
-        <match>LKRG: ISSUE:</match>
-        <description>LKRG: ISSUE - Warning: kernel feature missing or LKRG hook failed on $(hostname)</description>
-        <group>lkrg,issue,security</group>
-    </rule>
+  <rule id="130073" level="8">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: DYING: </match>
+    <description>LKRG: Module is unloading or failed to initialize</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>lkrg_dying,</group>
+  </rule>
 
-    <!-- STATE - configuration/enable/disable -->
-    <rule id="130076" level="5">
-      <program_name>kernel</program_name>
-        <match>LKRG: STATE:</match>
-        <description>LKRG: STATE - Configuration or kernel state change detected on $(hostname)</description>
-        <group>lkrg,state,info</group>
-    </rule>
+  <rule id="130074" level="12">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: ALERT: </match>
+    <description>LKRG: Kernel integrity or exploitation alert</description>
+    <group>lkrg_alert,</group>
+  </rule>
 
-    <!-- WATCH - observations, not errors -->
-    <rule id="130077" level="4">
-      <program_name>kernel</program_name>
-        <match>LKRG: WATCH:</match>
-        <description>LKRG: WATCH - Informational event or observation from LKRG on $(hostname)</description>
-        <group>lkrg,watch,info</group>
-    </rule>
+  <rule id="130075" level="5">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: ISSUE: </match>
+    <description>LKRG: Missing kernel feature or failed hook</description>
+    <group>lkrg_issue,</group>
+  </rule>
 
-    <!-- ALIVE - module init, system status -->
-    <rule id="130078" level="3">
-      <program_name>kernel</program_name>
-        <match>LKRG: ALIVE:</match>
-        <description>LKRG: ALIVE - LKRG loaded, running, or system is clean on $(hostname)</description>
-        <group>lkrg,alive,info</group>
-    </rule>
+  <rule id="130076" level="5">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: STATE: </match>
+    <description>LKRG: Runtime state or setting changed</description>
+    <group>lkrg_state,</group>
+  </rule>
 
-    <!-- DEBUG logs (optionally drop or keep on lowest level) -->
-    <rule id="130079" level="2">
-      <program_name>kernel</program_name>
-        <match>LKRG: DEBUG:</match>
-        <description>LKRG: DEBUG - Debugging message from LKRG on $(hostname)</description>
-        <group>lkrg,debug,info</group>
-    </rule>
-    <!-- FLOOD logs (optionally drop or keep on lowest level) -->
-    <rule id="130080" level="2">
-      <program_name>kernel</program_name>
-        <match>LKRG: FLOOD:</match>
-        <description>LKRG: FLOOD - Repetitive debug or flood message from LKRG on $(hostname)</description>
-        <group>lkrg,debug,info</group>
-    </rule>
-  </group>
+  <rule id="130077" level="3">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: WATCH: </match>
+    <description>LKRG: Watch detail logged</description>
+    <group>lkrg_watch,</group>
+  </rule>
+
+  <rule id="130078" level="3">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: ALIVE: </match>
+    <description>LKRG: Module status message</description>
+    <group>lkrg_alive,</group>
+  </rule>
+
+  <rule id="130079" level="0">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: DEBUG: </match>
+    <description>LKRG: Debug message</description>
+    <group>lkrg_debug,</group>
+  </rule>
+
+  <rule id="130080" level="0">
+    <if_sid>130070</if_sid>
+    <match type="pcre2">LKRG: FLOOD: </match>
+    <description>LKRG: Flood-level debug message</description>
+    <group>lkrg_debug,</group>
+  </rule>
+
+  <rule id="130081" level="14">
+    <if_sid>130074</if_sid>
+    <match type="pcre2">LKRG: ALERT: DETECT: Task: </match>
+    <description>LKRG: Process credential, seccomp or stack corruption detected</description>
+    <mitre>
+      <id>T1068</id>
+    </mitre>
+    <group>lkrg_detect,</group>
+  </rule>
+
+  <rule id="130082" level="14">
+    <if_sid>130074</if_sid>
+    <match type="pcre2">LKRG: ALERT: DETECT: </match>
+    <description>LKRG: Kernel code, module list, CPU or SELinux state tampering detected</description>
+    <mitre>
+      <id>T1014</id>
+    </mitre>
+    <group>lkrg_detect,</group>
+  </rule>
+
+  <rule id="130083" level="13">
+    <if_sid>130074</if_sid>
+    <match type="pcre2">LKRG: ALERT: BLOCK: </match>
+    <description>LKRG: Kernel integrity or exploitation attempt blocked</description>
+    <mitre>
+      <id>T1068</id>
+    </mitre>
+    <group>lkrg_block,</group>
+  </rule>
+
+  <rule id="130084" level="13">
+    <if_sid>130074</if_sid>
+    <match type="pcre2">LKRG: ALERT: ALLOW: </match>
+    <description>LKRG: Integrity violation accepted because enforcement is in log-only mode</description>
+    <mitre>
+      <id>T1068</id>
+    </mitre>
+    <group>lkrg_allow,</group>
+  </rule>
+
+  <rule id="130085" level="8">
+    <if_sid>130076</if_sid>
+    <match type="pcre2">LKRG: STATE: Changing '\w+_(?:enforce|validate)' from </match>
+    <description>LKRG: Enforcement or validation setting changed</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>lkrg_state,</group>
+  </rule>
+
+</group>

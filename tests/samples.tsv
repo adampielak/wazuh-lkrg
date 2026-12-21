@@ -1,0 +1,25 @@
+130078	3	2026-12-21T14:34:02.921633+01:00 server01 kernel: LKRG: ALIVE: Loading LKRG
+130078	3	Dec 21 14:34:03 server01 kernel: LKRG: ALIVE: LKRG initialized successfully
+130075	5	2026-12-21T14:34:03.128885+01:00 server01 kernel: LKRG: ISSUE: Can't hook 'ovl_dentry_is_whiteout'. This is expected when OverlayFS is not used.
+130075	5	Dec 21 14:34:03 server01 kernel: LKRG: ISSUE: register_k[ret]probe() for ovl_dentry_is_whiteout failed! [err=-2]
+5132	11	2026-12-21T14:34:02.906761+01:00 server01 kernel: lkrg: module verification failed: signature and/or required key missing - tainting kernel
+130081	14	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: DETECT: Task: Invalid stack trace for pid 4242, name exploit
+130081	14	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: DETECT: Task: seccomp mode corruption (expected 2 vs. actual 0) for pid 4242, name exploit
+130082	14	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: DETECT: Kernel: _stext hash changed unexpectedly
+130082	14	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: DETECT: Newly loaded module entering LIVE state is hidden!
+130082	14	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: DETECT: CPU: Hash of CPU metadata has changed unexpectedly
+130083	13	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: BLOCK: Task: Killing pid 4242, name exploit
+130083	13	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: BLOCK: CPU: SMEP got disabled, re-enabling
+130084	13	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: ALLOW: Task: Accepting unexpected changes for pid 4242, name exploit
+130084	13	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: ALLOW: CPU: SMEP got disabled, accepting
+130074	12	Dec 21 15:00:01 server01 kernel: LKRG: ALERT: Unknown future alert format
+130071	12	Dec 21 15:00:01 server01 kernel: LKRG: FATAL: Can't create database
+130072	10	Dec 21 15:00:01 server01 kernel: LKRG: FAULT: Can't allocate memory for module list
+130073	8	Dec 21 15:00:01 server01 kernel: LKRG: DYING: Unloading LKRG
+130073	8	Dec 21 15:00:01 server01 kernel: LKRG: DYING: Not loading LKRG (initialization failed)
+130085	8	Dec 21 15:00:01 server01 kernel: LKRG: STATE: Changing 'kint_enforce' from 2 (PANIC) to 0 (LOG & ACCEPT)
+130076	5	Dec 21 15:00:01 server01 kernel: LKRG: STATE: Changing 'interval' from 15 to 30
+130077	3	Dec 21 15:00:01 server01 kernel: LKRG: WATCH: _stext hash expected 0x1 vs. actual 0x2
+130079	0	Dec 21 15:00:01 server01 kernel: LKRG: DEBUG: test
+130080	0	Dec 21 15:00:01 server01 kernel: LKRG: FLOOD: test
+4101	5	2026-12-21T14:57:38.101649+01:00 server01 kernel: Shorewall:net-fw:DROP:IN=eth0 OUT= MAC= SRC=192.0.2.10 DST=198.51.100.20 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 PROTO=2 
